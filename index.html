@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Someone is waiting for your birthday</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="gate">
+  <div class="gate-inner">
+    <div class="gate-sun" aria-hidden="true"></div>
+    <h1>The sun has been waiting for you</h1>
+    <p>Turn your sound on, then tap below</p>
+    <button id="openBtn" class="btn">Open</button>
+  </div>
+</div>
+
+<main id="app" hidden>
+  <button id="muteBtn" aria-label="Turn music on or off">&#9835;</button>
+
+  <header>
+    <h1 id="title"></h1>
+    <p id="sub"></p>
+  </header>
+
+  <section id="countdown" class="countdown" aria-live="off">
+    <div class="unit"><span class="n" id="dd">0</span><span class="l">days</span></div>
+    <div class="unit"><span class="n" id="hh">0</span><span class="l">hours</span></div>
+    <div class="unit"><span class="n" id="mm">0</span><span class="l">minutes</span></div>
+    <div class="unit"><span class="n" id="ss">0</span><span class="l">seconds</span></div>
+  </section>
+
+  <section id="quoteBox" class="quote-box">
+    <p id="quote"></p>
+    <span id="quoteDate"></span>
+  </section>
+
+  <section id="party" hidden>
+    <div class="cake" aria-hidden="true">&#127874;</div>
+    <h2 id="partyTitle"></h2>
+    <p id="wish"></p>
+    <blockquote id="partyQuote"></blockquote>
+    <button id="giftBtn" class="btn">Open your gift</button>
+    <div id="letter" hidden></div>
+  </section>
+
+  <section class="scene">
+    <div class="cloud" style="top:8%;animation-duration:46s"></div>
+    <div class="cloud" style="top:22%;animation-duration:62s;animation-delay:-20s;transform:scale(.7)"></div>
+    <div class="bubble" id="bubble"></div>
+    <span class="note" style="left:44%;animation-delay:0s">&#9834;</span>
+    <span class="note" style="left:51%;animation-delay:1.3s">&#9835;</span>
+    <span class="note" style="left:57%;animation-delay:2.4s">&#9834;</span>
+
+    <svg class="world" viewBox="0 0 1000 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A happy sun, dancing trees and singing birds">
+      <defs>
+        <radialGradient id="sg" cx="40%" cy="35%">
+          <stop offset="0" stop-color="#fff3a8"/>
+          <stop offset="1" stop-color="#ffc93c"/>
+        </radialGradient>
+        <g id="tree">
+          <rect x="-14" y="-80" width="28" height="80" rx="8" fill="#8b5e3c"/>
+          <circle cx="0" cy="-135" r="62" fill="#4fb06d"/>
+          <circle cx="-48" cy="-100" r="46" fill="#5cc07b"/>
+          <circle cx="48" cy="-100" r="46" fill="#5cc07b"/>
+          <circle cx="-16" cy="-128" r="6" fill="#3a2a5c"/>
+          <circle cx="16" cy="-128" r="6" fill="#3a2a5c"/>
+          <path d="M-16 -110 Q0 -88 16 -110Z" fill="#3a2a5c"/>
+          <circle cx="-31" cy="-114" r="8" fill="#ff9ab8" opacity=".7"/>
+          <circle cx="31" cy="-114" r="8" fill="#ff9ab8" opacity=".7"/>
+        </g>
+      </defs>
+
+      <path d="M0 360 Q240 290 500 350 T1000 330 V440 H0Z" fill="#a9e29a"/>
+
+      <!-- trees -->
+      <g transform="translate(130 372) scale(.6)"><g class="sway" style="--d:-.9s"><use href="#tree"/></g></g>
+      <g transform="translate(880 372) scale(.65)"><g class="sway" style="--d:-.3s"><use href="#tree"/></g></g>
+      <g transform="translate(270 392)"><g class="sway" style="--d:-.6s"><use href="#tree"/></g></g>
+      <g transform="translate(730 392) scale(.9)"><g class="sway" style="--d:0s"><use href="#tree"/></g></g>
+
+      <path d="M0 395 Q260 340 520 385 T1000 375 V440 H0Z" fill="#86cf7a"/>
+      <g id="flowers"></g>
+
+      <!-- the sun -->
+      <g transform="translate(500 120)">
+        <g class="sunbody">
+          <circle class="rays" r="78" fill="none" stroke="#ffc93c" stroke-width="22" stroke-dasharray="14 26.8" stroke-linecap="round"/>
+          <circle r="56" fill="url(#sg)"/>
+          <g class="eyes">
+            <ellipse cx="-19" cy="-8" rx="6" ry="9" fill="#3a2a5c"/>
+            <ellipse cx="19" cy="-8" rx="6" ry="9" fill="#3a2a5c"/>
+            <circle cx="-17" cy="-12" r="2.2" fill="#fff"/>
+            <circle cx="21" cy="-12" r="2.2" fill="#fff"/>
+          </g>
+          <circle cx="-34" cy="10" r="9" fill="#ff9ab8" opacity=".6"/>
+          <circle cx="34" cy="10" r="9" fill="#ff9ab8" opacity=".6"/>
+          <path d="M-20 10 Q0 40 20 10Z" fill="#8a3550"/>
+          <path d="M-9 20 Q0 29 9 20 Q0 15 -9 20Z" fill="#ff8fa3"/>
+          <g class="party-only">
+            <path d="M-30 -48 L0 -120 L30 -48Z" fill="#ff8fb1"/>
+            <path d="M-20 -62 L20 -62" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+            <circle cy="-122" r="8" fill="#fff"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- bird on the tree -->
+      <g transform="translate(738 205)"><g class="hop" data-bird data-c="#ffb347,#f08c1f"></g></g>
+      <g transform="translate(262 196)"><g class="hop" style="animation-delay:-.35s" data-bird data-c="#ff8fb1,#e8668f"></g></g>
+
+      <!-- flying birds -->
+      <g transform="translate(0 70)"><g class="flyer f1"><g class="bob" data-bird data-c="#58a6ff,#3b87e0"></g></g></g>
+      <g transform="translate(0 170) scale(.8)"><g class="flyer f2"><g class="bob" data-bird data-c="#7bd88f,#4fb06d"></g></g></g>
+    </svg>
+  </section>
+</main>
+
+<div id="balloons" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script src="script.js"></script>
+</body>
+</html>

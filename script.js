@@ -7,7 +7,9 @@
     musicFile: "",                         // optional: "music.mp3" (put the file beside index.html)
     letter: [
       "Dear you,",
-      "Write your own message here. Tell her what you really wish for her this year.",
+      "Wishing you a beautiful year ahead. 
+      "You are truly a lovely person with a kind heart and a wonderful nature. Never lose that goodness.",
+      "Stay happy, blessed, and keep smiling! 🌸",
       "Happy birthday."
     ]
   };
